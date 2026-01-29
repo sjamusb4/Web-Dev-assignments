@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bg-Color-Changer</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Kanchenjunga"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: "Kanchenjunga";
+      }
+      .main_body {
+        background-color: #9c7cf4;
+        min-height: 100vh;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+      .color-container {
+        padding: 10px;
+        background-color: #b3abab;
+        height: 450px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        border-radius: 20px;
+        margin: 0px 10px;
+      }
+      .color-btn {
+        color: black;
+        padding: 10px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        cursor: pointer;
+        border: none;
+      }
+      .favcolor {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .favcolor p {
+        font-size: 1rem;
+      }
+      .favcolor input {
+        border: none;
+        background-color: transparent;
+      }
+      .child_2 {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #colorcode {
+        flex: 1;
+        display: flex;
+        justify-items: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main_body">
+      <div>
+        <div class="color-container">
+          <button id="red" class="color-btn">Red</button>
+          <button id="yellow" class="color-btn">Yellow</button>
+          <button id="green" class="color-btn">Green</button>
+          <button id="brown" class="color-btn">Brown</button>
+          <button id="aqua" class="color-btn">Aqua</button>
+          <button id="purple" class="color-btn">Purple</button>
+          <button id="pink" class="color-btn">Pink</button>
+          <div class="favcolor">
+            <p>Select Color</p>
+            <input
+              type="color"
+              id="selectColor"
+              name="favcolor"
+              value="#ff0000"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="child_2">
+        <div>
+          <h1 id="colorcode"></h1>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const main_body = document.getElementsByClassName("main_body");
+      const color_code = document.getElementById("colorcode");
+
+      const red_btn = document.getElementById("red");
+      const yellow_btn = document.getElementById("yellow");
+      const green_btn = document.getElementById("green");
+      const brown_btn = document.getElementById("brown");
+      const aqua_btn = document.getElementById("aqua");
+      const purple_btn = document.getElementById("purple");
+      const pink_btn = document.getElementById("pink");
+
+      const select_color = document.getElementById("selectColor");
+
+      red_btn.style.backgroundColor = "#FF0000";
+      yellow_btn.style.backgroundColor = "#FFFF00";
+      green_btn.style.backgroundColor = "#008000";
+      brown_btn.style.backgroundColor = "#A52A2A";
+      aqua_btn.style.backgroundColor = "#00FFFF";
+      purple_btn.style.backgroundColor = "#800080";
+      pink_btn.style.backgroundColor = "#FFC0CB";
+
+      red_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#FF0000";
+        showColor("#FF0000");
+      });
+
+      yellow_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#FFFF00";
+        showColor("#FFFF00");
+      });
+
+      green_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#008000";
+        showColor("#008000");
+      });
+
+      brown_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#A52A2A";
+        showColor("#A52A2A");
+      });
+
+      aqua_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#00FFFF";
+        showColor("#00FFFF");
+      });
+
+      purple_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#800080";
+        showColor("#800080");
+      });
+
+      pink_btn.addEventListener("click", () => {
+        main_body[0].style.backgroundColor = "#FFC0CB";
+        showColor("#FFC0CB");
+      });
+
+      select_color.addEventListener("input", (e) => {
+        main_body[0].style.backgroundColor = e.target.value;
+        showColor(e.target.value);
+      });
+
+      function showColor(color) {
+        color_code.innerText = color.toUpperCase();
+      }
+      showColor("#9c7cf4");
+    </script>
+  </body>
+</html>
